@@ -1,6 +1,18 @@
 # Infra Optimizer
 
-AI-Powered Infrastructure Optimization Agent — scans your AWS account for cost savings, security issues, and performance improvements.
+Turn an AWS inventory into a ranked list of infrastructure changes. The Python rules engine checks cost, security, and performance signals. Each recommendation includes the affected resources, a suggested action, and an estimated impact.
+
+**[Explore a sample report](sample_report.json)** · [Unit tests](tests/unit) · [Integration tests](tests/integration)
+
+### Inside the sample report
+
+| Priority | Example finding | Decision it supports |
+| --- | --- | --- |
+| Critical | A security group allows SSH from any IPv4 address | Review the intended source of administrative access. |
+| High | EC2 instances show low utilization | Check the workload before choosing a smaller instance. |
+| Medium | EBS volumes are detached | Determine which volumes still need to be retained. |
+
+The sample contains six findings. Open it to inspect the output without connecting an AWS account. For live scans, the rules engine runs first and optional Bedrock analysis adds context.
 
 ## Quick Start
 
